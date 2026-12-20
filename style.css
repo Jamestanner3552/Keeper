@@ -280,3 +280,39 @@ body.bagopen .bagdr{transform:none;visibility:visible}
 .card .btn.inbag{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 @media (max-width:760px){.bagbtn{top:18px;transform:none;right:10px}}
 @media (prefers-reduced-motion:reduce){.bagdr,.bagov,.bagitem{transition:none;animation:none}.bagbtn.bump svg{animation:none}}
+
+/* Phone: calm and simple */
+@media (max-width:760px){
+ header{gap:6px;padding-bottom:14px}
+ .card .tag{display:none}
+ .card .meta{font-size:14px}
+ /* home */
+ .band .sec h2{margin-bottom:18px}
+ .vinfo .a2{display:none}
+ .vcta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .vcta .btn.wa{grid-column:1/-1}
+ .vcta .btn:not(.wa){min-height:46px;padding:0 10px;font-size:14.5px;white-space:nowrap}
+ .vcta .btn:not(.wa) svg{width:16px;height:16px}
+ /* store */
+ .store-h p,.belt{display:none}
+ .store-h{padding-bottom:6px}
+ .filters{flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .filters::-webkit-scrollbar{display:none}
+ .filters .chip{flex:none;padding:0 16px;min-height:42px;font-size:14.5px}
+ /* owner */
+ .portrait{aspect-ratio:4/3}
+ .about .cta{flex-direction:column}
+ .about .cta .btn{flex:none;width:100%}
+ /* visit */
+ .visit-h p{display:none}
+ .visit-h .cta{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:18px!important}
+ .visit-h .cta .btn:first-child{grid-column:1/-1}
+ .visit-h .cta .btn:not(:first-child){min-height:46px;padding:0 10px;font-size:14.5px;white-space:nowrap}
+ .mapframe{height:230px}
+ .expect{display:none}
+ .find .soft{display:none}
+ /* footer: one calm line */
+ .site-foot .signup label{font-size:22px}
+}
+
+@media (max-width:760px){body:not(:has(.hero)) .site-foot .signup{display:none}}
