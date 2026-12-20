@@ -346,3 +346,5 @@ body.bagopen .bagdr{transform:none;visibility:visible}
  .wact{justify-items:stretch}.wnote{text-align:center}
  .wd{padding-top:18px}
 }
+
+.kvdraw header .logo img{visibility:hidden}

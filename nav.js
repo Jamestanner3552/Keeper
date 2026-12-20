@@ -128,3 +128,48 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.bo
 window.addEventListener('hashchange',function(){if(document.body.classList.contains('bagopen'))close();setTimeout(render,120)});
 window.kvBagRender=render;render();
 })();
+
+// Logo: draws itself on the home page
+(function(){
+var TOTAL=506.33809511662423,DUR=2000;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var single=!!document.querySelector('[data-nav]');
+function isHome(){return single?(!location.hash||/^#\/home/.test(location.hash)):!!document.querySelector('.hero')}
+var img=document.querySelector('header .logo img');if(!img)return;
+var de=document.documentElement,ordImg=null,ordData=null,logoData=null,running=0,wasHome=false;
+function done(){de.classList.remove('kvdraw')}
+function prep(cb){
+ if(ordData)return cb();
+ var o=new Image();o.onload=function(){
+  var W=o.naturalWidth,H=o.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  x.drawImage(o,0,0);ordData=x.getImageData(0,0,W,H).data;
+  var l=new Image();l.onload=function(){x.clearRect(0,0,W,H);x.drawImage(l,0,0,W,H);logoData=x.getImageData(0,0,W,H).data;cb()};
+  l.onerror=done;l.src=img.currentSrc||img.src};
+ o.onerror=done;o.src=window.KV_ORDER_SRC||'logo-order.png';
+}
+function play(){
+ if(reduce||running){done();return}
+ prep(function(){
+  var W=Math.round(Math.sqrt(ordData.length/4*284/107)),H=ordData.length/4/W;
+  var wrap=img.parentNode;if(getComputedStyle(wrap).position==='static')wrap.style.position='relative';
+  var cv=document.createElement('canvas');var iw=284,ih=107;cv.width=iw;cv.height=ih;
+  var cs=getComputedStyle(img);
+  cv.style.cssText='position:absolute;left:'+img.offsetLeft+'px;top:'+img.offsetTop+'px;width:'+img.offsetWidth+'px;height:'+img.offsetHeight+'px;transform:'+(cs.transform==='none'?'':cs.transform)+';pointer-events:none';
+  cv.setAttribute('aria-hidden','true');wrap.appendChild(cv);
+  var ctx=cv.getContext('2d'),out=ctx.createImageData(iw,ih),n=iw*ih,t0=null;running=1;de.classList.add('kvdraw');
+  function frame(ts){
+   if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;e=.7*p+.3*e;var t=e*TOTAL*1.0;
+   var d=out.data;
+   for(var i=0;i<n;i++){var k=i*4,tm=((ordData[k]<<8)|ordData[k+1])/65535*TOTAL,a=(t-tm)/3;a=a<0?0:a>1?1:a;
+    d[k]=0;d[k+1]=0;d[k+2]=0;d[k+3]=logoData[k+3]*a}
+   ctx.putImageData(out,0,0);
+   if(p<1)requestAnimationFrame(frame);else{running=0;cv.remove();done()}
+  }
+  requestAnimationFrame(frame);setTimeout(function(){if(running){running=0;cv.remove();done()}},DUR+1500);
+ });
+}
+function check(){var h=isHome();if(h&&!wasHome)play();else if(!h)done();wasHome=h}
+if(isHome())de.classList.add('kvdraw');
+window.addEventListener('hashchange',function(){setTimeout(check,30)});
+check();setTimeout(done,DUR+2500);
+})();
