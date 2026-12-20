@@ -140,11 +140,11 @@ var de=document.documentElement,ordImg=null,ordData=null,logoData=null,running=0
 function done(){de.classList.remove('kvdraw')}
 function prep(cb){
  if(ordData)return cb();
- var o=new Image();o.onload=function(){
+ var o=new Image();o.onload=function(){try{
   var W=o.naturalWidth,H=o.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
   x.drawImage(o,0,0);ordData=x.getImageData(0,0,W,H).data;
   var l=new Image();l.onload=function(){x.clearRect(0,0,W,H);x.drawImage(l,0,0,W,H);logoData=x.getImageData(0,0,W,H).data;cb()};
-  l.onerror=done;l.src=img.currentSrc||img.src};
+  l.onerror=done;l.src=img.currentSrc||img.src}catch(e){done()}};
  o.onerror=done;o.src=window.KV_ORDER_SRC||'logo-order.png';
 }
 function play(){

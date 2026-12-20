@@ -377,3 +377,17 @@ body.bagopen .bagdr{transform:none;visibility:visible}
  .vcta .btn:not(.wa){min-height:0;height:34px;padding:0;border:0;background:none;color:var(--soft);font-size:14.5px;text-decoration:underline;text-underline-offset:4px}
  .vcta .btn:not(.wa) svg{display:none}
 }
+
+/* Phone: the simple version. One action per section. */
+@media (max-width:760px){
+ .hero .lines p:nth-child(2){display:none}
+ .hero .cta .btn:not(:first-child){display:none}
+ .hero{padding-top:30px;padding-bottom:44px;gap:26px}
+ .card .meta{display:none}
+ .card h3{margin-top:12px}
+ .card .row{margin-top:8px}
+ .vcta .btn:not(.wa){display:none}
+ .site-foot .signup{display:none}
+ .band{padding-top:6px}
+ .site-foot{padding-top:34px}
+}
