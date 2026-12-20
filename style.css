@@ -200,7 +200,7 @@ nav .ind{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--d
 
 /* shorter home page */
 main[data-page=home] .sec,.sec{padding-block:clamp(40px,5vw,72px)}
-.herophoto{height:clamp(240px,34vw,460px)}
+.herophoto{height:clamp(260px,38vw,820px)}
 .hero{padding-block:clamp(40px,5vw,72px) clamp(44px,5vw,72px)}
 .pic{aspect-ratio:1/1}
 .site-foot{gap:clamp(20px,3vw,32px);padding-top:clamp(36px,5vw,56px)}
