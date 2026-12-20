@@ -348,3 +348,5 @@ body.bagopen .bagdr{transform:none;visibility:visible}
 }
 
 .kvdraw header .logo img{visibility:hidden}
+
+@media (max-width:760px){header{border-top:0}}
