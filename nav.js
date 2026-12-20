@@ -43,3 +43,25 @@ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target==='_blank')return;
 var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|data:)/.test(h)||reduce)return;
 e.preventDefault();setTimeout(function(){location.href=h},170)});
 })();
+
+// FAQ: smooth accordion
+(function(){
+var ds=[].slice.call(document.querySelectorAll('.faq details'));if(!ds.length)return;
+var ease='cubic-bezier(.4,0,.2,1)',reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(d,to){
+var s=d.querySelector('summary'),p=d.querySelector('p'),bw=d.offsetHeight-d.clientHeight;
+if(d._a)d._a.cancel();
+var start=d.offsetHeight,end;
+if(to){d.open=true;d.classList.add('is-open');end=d.scrollHeight+bw}else{d.classList.remove('is-open');end=s.offsetHeight+bw}
+if(reduce){if(!to)d.open=false;return}
+d.style.overflow='hidden';
+d._a=d.animate({height:[start+'px',end+'px']},{duration:420,easing:ease});
+if(p)p.animate([{opacity:to?0:1,transform:to?'translateY(-6px)':'none'},{opacity:to?1:0,transform:to?'none':'translateY(-6px)'}],{duration:to?420:260,easing:ease,fill:'both'});
+d._a.onfinish=function(){d.style.overflow='';d._a=null;if(!to)d.open=false;if(p)p.getAnimations().forEach(function(a){a.cancel()})};
+d._a.oncancel=function(){d.style.overflow=''};
+}
+ds.forEach(function(d){if(d.open)d.classList.add('is-open');
+d.querySelector('summary').addEventListener('click',function(e){e.preventDefault();var willOpen=!d.classList.contains('is-open');
+if(willOpen)ds.forEach(function(o){if(o!==d&&o.classList.contains('is-open'))run(o,false)});
+run(d,willOpen)})});
+})();

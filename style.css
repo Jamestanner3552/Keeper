@@ -230,3 +230,13 @@ main[data-page=home] .sec,.sec{padding-block:clamp(40px,5vw,72px)}
 
 .find .soft{color:var(--soft);margin-top:14px;max-width:34ch}
 .fineprint{color:var(--soft);font-size:14px;margin:0 0 18px}
+
+/* FAQ plus icon: two bars that turn into a minus */
+.faq summary::after{content:"";width:16px;height:1.5px;right:4px;top:50%;background:var(--soft);transform:translateY(-50%);font:inherit;transition:background .3s}
+.faq summary::before{content:"";position:absolute;right:11px;top:50%;width:1.5px;height:16px;background:var(--soft);transform:translateY(-50%) rotate(0);transition:transform .42s cubic-bezier(.4,0,.2,1),opacity .3s,background .3s}
+.faq details.is-open summary::before,.faq details[open].is-open summary::before{transform:translateY(-50%) rotate(90deg);opacity:0}
+.faq details[open]:not(.is-open) summary::before{transform:translateY(-50%) rotate(0);opacity:1}
+.faq details[open] summary::after{content:""}
+.faq summary:hover::before,.faq summary:hover::after,.faq details.is-open summary::after{background:var(--denim)}
+.faq summary{transition:color .25s}.faq summary:hover{color:var(--denim)}
+@media (prefers-reduced-motion:reduce){.faq summary::before{transition:none}}
