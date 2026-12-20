@@ -316,3 +316,33 @@ body.bagopen .bagdr{transform:none;visibility:visible}
 }
 
 @media (max-width:760px){body:not(:has(.hero)) .site-foot .signup{display:none}}
+
+/* Card links and watch page */
+.card .pl{display:block}
+.card h3 a{color:inherit;text-decoration:none;transition:color .25s}
+.card h3 a:hover,.card .pl:hover+h3 a{color:var(--denim)}
+.card .pic svg{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.card .pl:hover .pic svg{transform:scale(1.04)}
+.wd{padding:clamp(24px,4vw,56px) clamp(20px,4vw,64px) clamp(60px,8vw,110px);max-width:1280px;margin:0 auto}
+.wback{display:inline-flex;align-items:center;gap:6px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .25s}
+.wback:hover{color:var(--denim)}
+.wgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,6vw,96px);margin-top:clamp(18px,3vw,36px);align-items:start}
+.dpic{aspect-ratio:1/1;background:#f4f2ee;border-radius:4px;display:grid;place-items:center}
+.dpic svg{width:50%;height:auto}
+.winfo h1{font-size:clamp(34px,4vw,56px);line-height:1.05}
+.wmeta{color:var(--soft);font-size:17px;margin-top:10px}
+.wprice{font:400 clamp(26px,2.4vw,34px)/1 var(--serif);margin-top:22px}
+.wact{margin-top:22px;display:grid;gap:10px;justify-items:start}
+.wact .btn{min-width:220px}
+.wnote{color:var(--soft);font-size:14.5px}
+.wdesc{color:var(--soft);margin-top:30px;max-width:44ch;line-height:1.6}
+.wspec{margin-top:26px;border-top:1px solid var(--ink)}
+.wspec div{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
+.wspec dt{color:var(--soft)}
+@media (max-width:760px){
+ .wgrid{grid-template-columns:1fr;gap:22px}
+ .dpic svg{width:46%}
+ .wact .btn{width:100%}
+ .wact{justify-items:stretch}.wnote{text-align:center}
+ .wd{padding-top:18px}
+}

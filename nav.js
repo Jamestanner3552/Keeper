@@ -105,9 +105,9 @@ function toast(msg){var t=document.getElementById('toast');if(!t)return;t.textCo
 function add(btn){
  var name=btn.dataset.buy;
  if(items.some(function(it){return it.name===name})){open();return}
- var card=btn.closest('.card');if(!card)return;
- var pic=card.querySelector('.pic svg');
- items.push({name:name,meta:(card.querySelector('.meta')||{}).textContent||'',price:parseInt(card.dataset.price,10)||0,svg:pic?pic.outerHTML:''});
+ var card=btn.closest('.card');
+ var pic=(card?card.querySelector('.pic svg'):document.querySelector('.dpic svg'));
+ items.push({name:name,meta:card?((card.querySelector('.meta')||{}).textContent||''):(btn.dataset.meta||''),price:parseInt(card?card.dataset.price:btn.dataset.price,10)||0,svg:pic?pic.outerHTML:''});
  save();render();
  bagBtn.classList.remove('bump');void bagBtn.offsetWidth;bagBtn.classList.add('bump');
  setTimeout(open,260);
@@ -126,5 +126,5 @@ dr.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('bagopen'))close()});
 window.addEventListener('hashchange',function(){if(document.body.classList.contains('bagopen'))close();setTimeout(render,120)});
-render();
+window.kvBagRender=render;render();
 })();
