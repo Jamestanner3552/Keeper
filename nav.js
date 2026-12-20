@@ -65,3 +65,66 @@ d.querySelector('summary').addEventListener('click',function(e){e.preventDefault
 if(willOpen)ds.forEach(function(o){if(o!==d&&o.classList.contains('is-open'))run(o,false)});
 run(d,willOpen)})});
 })();
+
+// Bag: add to bag, drawer, checkout
+(function(){
+var KEY='kv_bag',single=!!document.querySelector('[data-nav]'),storeHref=single?'#/store':'store.html';
+function load(){try{return JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){return[]}}
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+var items=load();
+var header=document.querySelector('header');if(!header)return;
+if(getComputedStyle(header).position==='static')header.style.position='relative';
+var bagBtn=document.createElement('button');bagBtn.type='button';bagBtn.className='bagbtn';bagBtn.setAttribute('aria-label','Open your bag');
+bagBtn.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5.5 8.5h13a1.5 1.5 0 0 1 1.5 1.5v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/></svg><span class="bagn" hidden>0</span>';
+header.appendChild(bagBtn);
+var ov=document.createElement('div');ov.className='bagov';
+var dr=document.createElement('aside');dr.className='bagdr';dr.setAttribute('role','dialog');dr.setAttribute('aria-modal','true');dr.setAttribute('aria-label','Your bag');dr.setAttribute('aria-hidden','true');
+dr.innerHTML='<div class="bagtop"><h2>Your bag</h2><button type="button" class="bagx" aria-label="Close your bag"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="baglist"></div><div class="bagfoot"></div>';
+document.body.appendChild(ov);document.body.appendChild(dr);
+var list=dr.querySelector('.baglist'),foot=dr.querySelector('.bagfoot'),badge=bagBtn.querySelector('.bagn'),lastFocus=null;
+function money(n){return '$'+n.toLocaleString('en-US')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){
+ badge.hidden=!items.length;badge.textContent=items.length;
+ bagBtn.setAttribute('aria-label',items.length?'Open your bag, '+items.length+(items.length>1?' watches':' watch'):'Open your bag');
+ if(!items.length){list.innerHTML='<div class="bagempty"><p>Your bag is empty.</p><a class="btn" href="'+storeHref+'">Browse the store</a></div>';foot.innerHTML='';
+ }else{
+  list.innerHTML=items.map(function(it,i){return '<div class="bagitem" data-i="'+i+'"><div class="bagthumb">'+it.svg+'</div><div class="baginfo"><h3>'+esc(it.name)+'</h3><p>'+esc(it.meta)+'</p><button type="button" class="bagrm" data-rm="'+i+'">Remove</button></div><span class="bagprice">'+money(it.price)+'</span></div>'}).join('');
+  var sub=items.reduce(function(a,b){return a+b.price},0);
+  foot.innerHTML='<div class="bagsub"><span>Subtotal</span><span>'+money(sub)+'</span></div><p class="bagnote">Each watch is one of a kind. Shipping and tax are shown at checkout.</p><button type="button" class="btn bagco">Checkout</button><button type="button" class="bagkeep">Keep browsing</button>';
+ }
+ [].forEach.call(document.querySelectorAll('[data-buy]'),function(b){
+  var inBag=items.some(function(it){return it.name===b.dataset.buy});
+  if(!b.dataset.lbl)b.dataset.lbl=b.textContent;
+  b.textContent=inBag?'In your bag':b.dataset.lbl;b.classList.toggle('inbag',inBag);
+ });
+}
+function open(){lastFocus=document.activeElement;document.body.classList.add('bagopen');dr.setAttribute('aria-hidden','false');setTimeout(function(){dr.querySelector('.bagx').focus()},60)}
+function close(){document.body.classList.remove('bagopen');dr.setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function toast(msg){var t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(function(){t.classList.remove('on')},3600)}
+function add(btn){
+ var name=btn.dataset.buy;
+ if(items.some(function(it){return it.name===name})){open();return}
+ var card=btn.closest('.card');if(!card)return;
+ var pic=card.querySelector('.pic svg');
+ items.push({name:name,meta:(card.querySelector('.meta')||{}).textContent||'',price:parseInt(card.dataset.price,10)||0,svg:pic?pic.outerHTML:''});
+ save();render();
+ bagBtn.classList.remove('bump');void bagBtn.offsetWidth;bagBtn.classList.add('bump');
+ setTimeout(open,260);
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-buy]');
+ if(b){e.preventDefault();e.stopImmediatePropagation();add(b);return}
+},true);
+bagBtn.addEventListener('click',open);ov.addEventListener('click',close);
+dr.addEventListener('click',function(e){
+ if(e.target.closest('.bagx')||e.target.closest('.bagkeep')){close();return}
+ var rm=e.target.closest('[data-rm]');
+ if(rm){var row=rm.closest('.bagitem');var i=+rm.dataset.rm;row.classList.add('gone');setTimeout(function(){items.splice(i,1);save();render()},260);return}
+ if(e.target.closest('.bagco')){toast('Concept: this opens secure checkout with Apple Pay, Google Pay and card.');return}
+ if(e.target.closest('.baglist a.btn'))close();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('bagopen'))close()});
+window.addEventListener('hashchange',function(){if(document.body.classList.contains('bagopen'))close();setTimeout(render,120)});
+render();
+})();

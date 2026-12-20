@@ -240,3 +240,43 @@ main[data-page=home] .sec,.sec{padding-block:clamp(40px,5vw,72px)}
 .faq summary:hover::before,.faq summary:hover::after,.faq details.is-open summary::after{background:var(--denim)}
 .faq summary{transition:color .25s}.faq summary:hover{color:var(--denim)}
 @media (prefers-reduced-motion:reduce){.faq summary::before{transition:none}}
+
+/* Bag */
+.bagbtn{position:absolute;right:clamp(16px,3.5vw,56px);top:50%;transform:translateY(-35%);width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:50%;transition:color .25s}
+.bagbtn:hover{color:var(--denim)}
+.bagbtn .bagn{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--denim);color:#fff;font:500 11px/18px var(--sans);text-align:center}
+.bagbtn .bagn[hidden]{display:none}
+.bagbtn.bump svg{animation:bagbump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bagbump{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-6deg)}100%{transform:none}}
+.bagov{position:fixed;inset:0;background:rgba(30,28,25,.32);opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:80}
+.bagdr{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:#fff;z-index:81;display:flex;flex-direction:column;transform:translateX(104%);transition:transform .45s cubic-bezier(.4,0,.2,1);box-shadow:-12px 0 40px rgba(0,0,0,.08);visibility:hidden}
+body.bagopen{overflow:hidden}
+body.bagopen .bagov{opacity:1;pointer-events:auto}
+body.bagopen .bagdr{transform:none;visibility:visible}
+.bagtop{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.bagtop h2{font:400 28px/1 var(--serif)}
+.bagx{background:none;border:0;cursor:pointer;color:var(--ink);width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:color .25s}
+.bagx:hover{color:var(--denim)}
+.baglist{flex:1;overflow:auto;padding:6px 24px}
+.bagitem{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line);transition:opacity .26s,transform .26s;animation:bagin .45s cubic-bezier(.4,0,.2,1)}
+.bagitem.gone{opacity:0;transform:translateX(24px)}
+@keyframes bagin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bagthumb{background:#f6f3ec;border-radius:6px;aspect-ratio:1;display:grid;place-items:center;padding:8px}
+.bagthumb svg{width:100%;height:100%}
+.baginfo h3{font:400 20px/1.2 var(--serif)}
+.baginfo p{color:var(--soft);font-size:14px;margin-top:4px}
+.bagrm{background:none;border:0;padding:0;margin-top:10px;font:400 13.5px var(--sans);color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bagrm:hover{color:var(--denim)}
+.bagprice{font:400 16px var(--sans)}
+.bagfoot{padding:20px 24px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.bagfoot:empty{display:none}
+.bagsub{display:flex;justify-content:space-between;font:400 17px var(--sans)}
+.bagnote{color:var(--soft);font-size:13.5px;line-height:1.5}
+.bagco{width:100%;justify-content:center}
+.bagkeep{background:none;border:0;cursor:pointer;font:400 14px var(--sans);color:var(--soft);padding:6px;text-decoration:underline;text-underline-offset:3px}
+.bagkeep:hover{color:var(--denim)}
+.bagempty{display:grid;justify-items:center;gap:20px;padding:70px 0;text-align:center;color:var(--soft)}
+.bagempty p{font:300 24px var(--serif);color:var(--ink)}
+.card .btn.inbag{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+@media (max-width:760px){.bagbtn{top:18px;transform:none;right:10px}}
+@media (prefers-reduced-motion:reduce){.bagdr,.bagov,.bagitem{transition:none;animation:none}.bagbtn.bump svg{animation:none}}
