@@ -131,7 +131,7 @@ window.kvBagRender=render;render();
 
 // Logo: draws itself on the home page
 (function(){
-var TOTAL=332.55,DUR=1650;
+var TOTAL=332.55,DUR=1250;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var single=!!document.querySelector('[data-nav]');
 function isHome(){return single?(!location.hash||/^#\/home/.test(location.hash)):!!document.querySelector('.hero')}
