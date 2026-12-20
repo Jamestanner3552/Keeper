@@ -350,3 +350,18 @@ body.bagopen .bagdr{transform:none;visibility:visible}
 .kvdraw header .logo img{visibility:hidden}
 
 @media (max-width:760px){header{border-top:0}}
+
+/* Phone: calmer Visit and FAQ */
+@media (max-width:760px){
+ .visit-h .cta{grid-template-columns:1fr 1fr;gap:6px 10px!important;margin-top:16px!important}
+ .visit-h .cta .btn:not(:first-child){min-height:0;height:34px;padding:0;border:0;background:none;font-size:14.5px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+ .visit-h .cta .btn:not(:first-child) svg{display:none}
+ .mapwrap{padding-top:6px}
+ .mapframe{height:190px}
+ .find{display:none}
+ .band .fineprint{display:none}
+ .band .sec h2{margin-bottom:12px}
+ .faq summary{padding:18px 36px 18px 0}
+}
+
+.herophoto picture{display:block;width:100%;height:100%}

@@ -41,7 +41,7 @@ document.addEventListener('click',function(e){
 var a=e.target.closest&&e.target.closest('a.btn');
 if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button||a.target==='_blank')return;
 var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||/^(tel:|mailto:|https?:|data:)/.test(h)||reduce)return;
-e.preventDefault();setTimeout(function(){location.href=h},170)});
+e.preventDefault();setTimeout(function(){location.href=h},90)});
 })();
 
 // FAQ: smooth accordion
@@ -173,3 +173,7 @@ if(isHome())de.classList.add('kvdraw');
 window.addEventListener('hashchange',function(){setTimeout(check,30)});
 check();setTimeout(done,DUR+2500);
 })();
+
+// kv prefetch: warm the next page on hover or touch
+(function(){var done={};function pf(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|tel:|mailto:)/.test(h)||done[h])return;done[h]=1;var l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)}
+document.addEventListener('pointerover',pf,{passive:true});document.addEventListener('touchstart',pf,{passive:true});})();

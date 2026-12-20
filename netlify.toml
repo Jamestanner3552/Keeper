@@ -2,3 +2,18 @@
   publish = "."
   # Fills in the full site address for link previews (uses the site's main URL).
   command = "sed -i \"s|__SITE__|$URL|g\" *.html"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
